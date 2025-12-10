@@ -1,0 +1,142 @@
+body {
+  font-family: sans-serif;
+  margin: 0;
+  background: #222;
+  color: #fff;
+}
+
+#footballcontainer {
+  max-width: 1000px;
+  max-height: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+}
+
+.controls {
+  margin: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.scoreboard {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.field {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.8;
+  background-color: #0b6623;
+  border: 4px solid #0b6623;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.goal,
+.dbox {
+  position: absolute;
+  background: #fff;
+}
+
+.goal {
+  width: 10px;
+  height: 80px;
+  top: calc(50% - 40px);
+  z-index: 1;
+}
+
+.goal.left {
+  left: 0;
+}
+
+.goal.right {
+  right: 0;
+}
+
+.dbox {
+  width: 100px;
+  height: 180px;
+  border: 2px solid white;
+  top: calc(50% - 90px);
+}
+
+.dbox.left {
+  left: 0;
+}
+
+.dbox.right {
+  right: 0;
+}
+
+.midline {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: white;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.center-circle {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid white;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.player {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #0011ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: grab;
+  z-index: 2;
+}
+
+.goalkeeper {
+  background-color: red !important;
+}
+
+.ball {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-color: white;
+  border: 2px solid black;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  z-index: 999;
+}

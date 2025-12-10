@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Football Club</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="footballcontainer">
+    <div class="controls">
+      <button onclick="addPlayer('left')">Add Player - Team A</button>
+      <button onclick="addGoalkeeper('left')">Add Goalkeeper - Team A</button>
+      <button onclick="addPlayer('right')">Add Player - Team B</button>
+      <button onclick="addGoalkeeper('right')">Add Goalkeeper - Team B</button>
+      <button onclick="placeBall()">Place Ball</button>
+      <input type="number" id="angleInput" placeholder="Angle (deg)">
+      <button onclick="moveBallByAngle()">Move Ball</button>
+    </div>
+
+    <div class="scoreboard">
+      <span>Team A: <span id="score-left">0</span></span>
+      <span>Team B: <span id="score-right">0</span></span>
+    </div>
+
+    <div class="field" id="field">
+      <div class="goal left"></div>
+      <div class="goal right"></div>
+      <div class="dbox left"></div>
+      <div class="dbox right"></div>
+      <div class="midline"></div>
+      <div class="center-circle"></div>
+    </div>
+  </div>
+
+  <!-- Player Customization Modal -->
+  <div id="customizationModal" class="modal">
+    <h3>Customize Player</h3>
+    <label>Name: <input type="text" id="playerNameInput" /></label><br><br>
+    <label>Number: <input type="text" id="playerNumberInput" /></label><br><br>
+    <label>Color: <input type="color" id="playerColorInput" value="#0011ff" /></label><br><br>
+    <button onclick="confirmCustomization()">Confirm</button>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
